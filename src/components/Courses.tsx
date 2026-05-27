@@ -50,7 +50,6 @@ interface Course {
   difficulty?: string;
   features: string[];
   formatted_price?: string;
-  formatted_price_eur?: string;
   slug?: string;
   startDate?: string; // Начало
   status?: string; // Статус
@@ -115,7 +114,7 @@ const Courses: React.FC = () => {
               slug: 'scratch-creators',
               description: 'Създаване на анимации, игри и интерактивни истории чрез визуално програмиране.',
               duration: '8 седмици / 8 занятия',
-              price: 320,
+              price: 164,
               difficulty: 'beginner',
               features: [
                 'Създаване на анимации',
@@ -124,10 +123,9 @@ const Courses: React.FC = () => {
                 'Основи на логическо мислене',
                 'Творчески проекти'
               ],
-              formatted_price: '320 лв.',
-              formatted_price_eur: '164 €',
+              formatted_price: '164 €',
               startDate: '10 януари 2026',
-              status: 'Записвания отворени',
+              status: 'Предстоящ',
               format: 'Присъствен'
             },
             {
@@ -136,7 +134,7 @@ const Courses: React.FC = () => {
               slug: 'tech-explorers-lego-robotics-coding',
               description: 'Въвеждане в света на роботиката и програмирането чрез LEGO, развиване на логическо мислене и STEM умения.',
               duration: '8 седмици / 8 занятия',
-              price: 360,
+              price: 185,
               difficulty: 'beginner',
               features: [
                 'Основи на роботиката',
@@ -145,10 +143,9 @@ const Courses: React.FC = () => {
                 'STEM игри',
                 'Сертификат за завършване'
               ],
-              formatted_price: '360 лв.',
-              formatted_price_eur: '185 €',
+              formatted_price: '185 €',
               startDate: '10 януари 2026',
-              status: 'Записвания отворени',
+              status: 'Предстоящ',
               format: 'Присъствен'
             },
             {
@@ -157,7 +154,7 @@ const Courses: React.FC = () => {
               slug: 'python-start-lab',
               description: 'Първи стъпки в програмирането с Python чрез забавни проекти и практически приложения.',
               duration: '8 седмици / 8 занятия',
-              price: 380,
+              price: 195,
               difficulty: 'beginner',
               features: [
                 'Програмиране на мини игри',
@@ -166,10 +163,9 @@ const Courses: React.FC = () => {
                 'Python синтаксис',
                 'Практически проекти'
               ],
-              formatted_price: '380 лв.',
-              formatted_price_eur: '195 €',
+              formatted_price: '195 €',
               startDate: '12 януари 2026',
-              status: 'Записвания отворени',
+              status: 'Предстоящ',
               format: 'Присъствен'
             },
             {
@@ -178,7 +174,7 @@ const Courses: React.FC = () => {
               slug: 'ai-for-teens',
               description: 'Разбиране на изкуствения интелект, неговите приложения и възможности.',
               duration: '10 седмици / 10 занятия',
-              price: 480,
+              price: 246,
               difficulty: 'advanced',
               features: [
                 'Как работи AI',
@@ -187,10 +183,9 @@ const Courses: React.FC = () => {
                 'Визуални модели',
                 'Практически AI проекти'
               ],
-              formatted_price: '480 лв.',
-              formatted_price_eur: '246 €',
+              formatted_price: '246 €',
               startDate: '16 февруари 2026',
-              status: 'Записвания отворени',
+              status: 'Предстоящ',
               format: 'Присъствен'
             },
             {
@@ -199,7 +194,7 @@ const Courses: React.FC = () => {
               slug: 'ux-discovery',
               description: 'Разглеждане на основите на потребителското изживяване и дизайн на интерфейси.',
               duration: '8 седмици / 8 занятия',
-              price: 360,
+              price: 185,
               difficulty: 'advanced',
               features: [
                 'Основи на UX/UI',
@@ -208,8 +203,7 @@ const Courses: React.FC = () => {
                 'Прототипиране',
                 'Тестване на дизайн'
               ],
-              formatted_price: '360 лв.',
-              formatted_price_eur: '185 €',
+              formatted_price: '185 €',
               startDate: '15 март 2026',
               status: 'Записвания отворени',
               format: 'Присъствен'
@@ -220,7 +214,7 @@ const Courses: React.FC = () => {
               slug: 'career-confidence-lab',
               description: 'Подготовка за кариера и развитие на лични умения за успех в професионалния свят.',
               duration: '5 седмици / 5 занятия',
-              price: 280,
+              price: 144,
               difficulty: 'advanced',
               features: [
                 'Подготовка за интервю',
@@ -231,8 +225,7 @@ const Courses: React.FC = () => {
                 'Критическо мислене',
                 'Лидерство'
               ],
-              formatted_price: '280 лв.',
-              formatted_price_eur: '144 €',
+              formatted_price: '144 €',
               startDate: '12 април 2026',
               status: 'Предстоящ',
               format: 'Присъствен'
@@ -243,7 +236,7 @@ const Courses: React.FC = () => {
               slug: 'graphic-design-adobe-basics',
               description: 'Практически курс за усвояване на стабилни основи в графичния дизайн и работа с професионалните Adobe инструменти. Курсът развива визуално мислене, композиция и технически умения, необходими за създаване на реални дизайнерски проекти.',
               duration: '10 седмици / 10 занятия',
-              price: 490,
+              price: 250,
               difficulty: 'advanced',
               features: [
                 'Основи на графичния дизайн и визуалната комуникация',
@@ -253,8 +246,7 @@ const Courses: React.FC = () => {
                 'Подготовка на дизайни за дигитална и печатна среда',
                 'Практически мини проекти (постер, лого, визия за социални мрежи)'
               ],
-              formatted_price: '490 лв.',
-              formatted_price_eur: '250 €',
+              formatted_price: '250 €',
               startDate: '22 март 2026',
               status: 'Предстоящ',
               format: 'Присъствен'
@@ -265,7 +257,7 @@ const Courses: React.FC = () => {
               slug: 'graphic-design-portfolio-prepress',
               description: 'Надграждащ курс за ученици, които вече имат основни умения по графичен дизайн или са преминали курса „Графичен дизайн - Основи с Adobe". Фокусът е върху предпечат, оформление на многостранични материали и създаване на завършено дизайнерско портфолио.',
               duration: '6 седмици / 6 занятия',
-              price: 320,
+              price: 165,
               difficulty: 'advanced',
               features: [
                 'Работа с Adobe InDesign за многостранични документи',
@@ -275,8 +267,7 @@ const Courses: React.FC = () => {
                 'Създаване и подреждане на дизайнерско портфолио',
                 'Финален проект с индивидуална обратна връзка'
               ],
-              formatted_price: '320 лв.',
-              formatted_price_eur: '165 €',
+              formatted_price: '165 €',
               startDate: '7 юни 2026',
               status: 'Предстоящ',
               format: 'Присъствен'
@@ -295,7 +286,7 @@ const Courses: React.FC = () => {
               slug: 'full-stack-start',
               description: 'Стабилен старт за кариера във Full Stack разработката. Изграждане на основни умения, реални проекти и технологична база за Junior позиции.',
               duration: '14 седмици',
-              price: 1300,
+              price: 667,
               difficulty: 'beginner',
               features: [
                 'HTML/CSS и JavaScript',
@@ -306,10 +297,9 @@ const Courses: React.FC = () => {
                 'Портфолио проекти',
                 'Подготовка за Junior Full-Stack Developer'
               ],
-              formatted_price: '1300 лв.',
-              formatted_price_eur: '667 €',
+              formatted_price: '667 €',
               startDate: '20 януари 2026',
-              status: 'Записвания отворени',
+              status: 'Предстоящ',
               format: 'Онлайн'
             },
             {
@@ -318,7 +308,7 @@ const Courses: React.FC = () => {
               slug: 'project-management-it',
               description: 'Обучение по Agile, Scrum, Kanban, управление на екипи, работа с инструменти (JIRA, Trello), бюджетиране и комуникация. Подготовка за роли като IT Project Manager или Scrum Master.',
               duration: '6 седмици',
-              price: 650,
+              price: 333,
               difficulty: 'beginner',
               features: [
                 'Agile методологии',
@@ -329,10 +319,9 @@ const Courses: React.FC = () => {
                 'Комуникация и лидерство',
                 'Подготовка за IT Project Manager'
               ],
-              formatted_price: '650 лв.',
-              formatted_price_eur: '333 €',
+              formatted_price: '333 €',
               startDate: '21 януари 2026',
-              status: 'Записвания отворени',
+              status: 'Предстоящ',
               format: 'Онлайн'
             },
             {
@@ -341,7 +330,7 @@ const Courses: React.FC = () => {
               slug: 'qa-automated-testing',
               description: 'Интензивен курс по автоматизирано тестване за начинаещи, които вече имат основи по Manual QA. Обхваща автоматизация със съвременни инструменти, програмиране, CI/CD и интеграция на AI технологии в тестовия процес.',
               duration: '8 седмици',
-              price: 700,
+              price: 359,
               difficulty: 'beginner',
               features: [
                 'Въведение в тестовата автоматизация',
@@ -354,10 +343,9 @@ const Courses: React.FC = () => {
                 'CI/CD интеграции и автоматично изпълнение на тестове',
                 'Финален automation проект'
               ],
-              formatted_price: '700 лв.',
-              formatted_price_eur: '359 €',
+              formatted_price: '359 €',
               startDate: '24 февруари 2026',
-              status: 'Записвания отворени',
+              status: 'Предстоящ',
               format: 'Онлайн'
             },
             {
@@ -366,7 +354,7 @@ const Courses: React.FC = () => {
               slug: 'digital-essentials',
               description: 'Практически курс за развитие на дигитални компетентности за съвременна офис среда. Подходящ за възрастни и служители, които искат да развият своите практически дигитални умения.',
               duration: '6 седмици / 6 занятия',
-              price: 420,
+              price: 215,
               difficulty: 'beginner',
               features: [
                 'Microsoft Office (Word, Excel, PowerPoint, Outlook)',
@@ -376,10 +364,9 @@ const Courses: React.FC = () => {
                 'Дигитална етика',
                 'Практически офис умения'
               ],
-              formatted_price: '420 лв.',
-              formatted_price_eur: '215 €',
+              formatted_price: '215 €',
               startDate: '25 февруари 2026',
-              status: 'Записвания отворени',
+              status: 'Предстоящ',
               format: 'Онлайн'
             },
             {
@@ -388,7 +375,7 @@ const Courses: React.FC = () => {
               slug: 'qa-manual-testing',
               description: 'Комплексен практически курс по ръчно тестване на софтуер. Подходящ за напълно начинаещи и желаещи да започнат кариера като Manual QA Engineer.',
               duration: '6 седмици',
-              price: 550,
+              price: 282,
               difficulty: 'beginner',
               features: [
                 'Основи на софтуерното тестване',
@@ -399,8 +386,7 @@ const Courses: React.FC = () => {
                 'QA процеси и документация',
                 'Практически мини проект'
               ],
-              formatted_price: '550 лв.',
-              formatted_price_eur: '282 €',
+              formatted_price: '282 €',
               startDate: '21 април 2026',
               status: 'Предстоящ',
               format: 'Онлайн'
@@ -411,7 +397,7 @@ const Courses: React.FC = () => {
               slug: 'vibe-coding',
               description: 'Уникален курс по програмиране чрез с помощта на инструменти с изкуствен интелект. Подходящ за хора без опит, които искат да навлязат в IT сферата по нестандартен и вдъхновяващ начин.',
               duration: '8 седмици / 8 занятия',
-              price: 550,
+              price: 282,
               difficulty: 'beginner',
               features: [
                 'Основи на програмирането чрез визуално и звуково възприятие',
@@ -422,8 +408,7 @@ const Courses: React.FC = () => {
                 'AI code асистенти',
                 'Креативни програмни проекти'
               ],
-              formatted_price: '550 лв.',
-              formatted_price_eur: '282 €',
+              formatted_price: '282 €',
               startDate: '27 април 2026',
               status: 'Предстоящ',
               format: 'Онлайн'
@@ -434,7 +419,7 @@ const Courses: React.FC = () => {
               slug: 'ai-driven-ui-design',
               description: 'Практически курс за усвояване на основите на UI/UX дизайна и работа с Figma. Подходящ за начинаещи и напреднали в дизайн и фронтенд разработка, които искат да създават функционални и визуално издържани потребителски интерфейси според добрите практики в индустрията.',
               duration: '8 седмици / 8 занятия',
-              price: 750,
+              price: 385,
               difficulty: 'advanced',
               features: [
                 'Основи на UI и UX дизайна',
@@ -454,8 +439,7 @@ const Courses: React.FC = () => {
                 'Ускоряване на дизайн процеса',
                 'Добри практики и етика при използване на AI в дизайна'
               ],
-              formatted_price: '750 лв.',
-              formatted_price_eur: '385 €',
+              formatted_price: '385 €',
               startDate: '15 септември 2026',
               status: 'Предстоящ',
               format: 'Онлайн'
@@ -466,7 +450,7 @@ const Courses: React.FC = () => {
               slug: 'graphic-design-professional-adobe',
               description: 'Професионален курс по графичен дизайн с фокус върху реални умения, търсени на пазара на труда. Подходящ за възрастни, които искат да се преквалифицират или да надградят своите дизайнерски умения.',
               duration: '12 седмици / 12 занятия',
-              price: 980,
+              price: 501,
               difficulty: 'beginner',
               features: [
                 'Основи на графичния дизайн и визуалната комуникация',
@@ -480,8 +464,7 @@ const Courses: React.FC = () => {
                 'Генериране на идеи и ускоряване на дизайнерския процес',
                 'Добри практики и етика при използване на AI'
               ],
-              formatted_price: '980 лв.',
-              formatted_price_eur: '501 €',
+              formatted_price: '501 €',
               startDate: '5 април 2026',
               status: 'Предстоящ',
               format: 'Онлайн'
@@ -492,7 +475,7 @@ const Courses: React.FC = () => {
               slug: 'graphic-design-prepress-brand-materials',
               description: 'Надграждащ курс за предпечатна подготовка и създаване на бранд материали. Подходящ за курсисти с основни познания по графичен дизайн.',
               duration: '6 седмици / 6 занятия',
-              price: 520,
+              price: 266,
               difficulty: 'advanced',
               features: [
                 'Работа с Adobe InDesign',
@@ -504,8 +487,7 @@ const Courses: React.FC = () => {
                 'AI инструменти за автоматизация на дизайн и предпечат',
                 'Оптимизация на работния процес'
               ],
-              formatted_price: '520 лв.',
-              formatted_price_eur: '266 €',
+              formatted_price: '266 €',
               startDate: '10 юли 2026',
               status: 'Предстоящ',
               format: 'Онлайн'
@@ -915,16 +897,9 @@ const Courses: React.FC = () => {
                                         {course.difficulty === 'beginner' ? 'Начинаещи' : course.difficulty === 'advanced' ? 'Напреднали' : 'Всички'}
                                       </span>
                                       {course.formatted_price && (
-                                        <div className="flex flex-col items-end">
-                                          <span className="text-lg font-bold text-gray-900">
-                                            {course.formatted_price}
-                                          </span>
-                                          {course.formatted_price_eur && (
-                                            <span className="text-sm text-gray-500">
-                                              {course.formatted_price_eur}
-                                            </span>
-                                          )}
-                                        </div>
+                                        <span className="text-lg font-bold text-gray-900">
+                                          {course.formatted_price}
+                                        </span>
                                       )}
                                     </div>
 
@@ -937,13 +912,6 @@ const Courses: React.FC = () => {
                                     </p>
 
                                     <div className="space-y-2 mb-4">
-                                      {course.startDate && (
-                                        <div className="flex items-center text-sm text-gray-600">
-                                          <Calendar className="w-4 h-4 mr-2 text-primary-600 flex-shrink-0" />
-                                          <span className="font-medium">Начало:</span>
-                                          <span className="ml-2">{course.startDate}</span>
-                                        </div>
-                                      )}
                                       {course.status && (
                                         <div className="flex items-center text-sm">
                                           <Info className="w-4 h-4 mr-2 text-primary-600 flex-shrink-0" />
@@ -999,7 +967,7 @@ const Courses: React.FC = () => {
                                       }}
                                       className={`w-full py-2 px-4 rounded-lg font-medium text-white bg-gradient-to-r ${category.color} hover:shadow-md transition-all duration-300`}
                                     >
-                                      Запиши се
+                                      Оставете контакт за бъдещи записвания
                                     </motion.button>
                                   </motion.div>
                                 ))}
@@ -1028,16 +996,9 @@ const Courses: React.FC = () => {
                                   {course.difficulty === 'beginner' ? 'Начинаещи' : course.difficulty === 'advanced' ? 'Напреднали' : 'Всички'}
                                 </span>
                                 {course.formatted_price && (
-                                  <div className="flex flex-col items-end">
-                                    <span className="text-lg font-bold text-gray-900">
-                                      {course.formatted_price}
-                                    </span>
-                                    {course.formatted_price_eur && (
-                                      <span className="text-sm text-gray-500">
-                                        {course.formatted_price_eur}
-                                      </span>
-                                    )}
-                                  </div>
+                                  <span className="text-lg font-bold text-gray-900">
+                                    {course.formatted_price}
+                                  </span>
                                 )}
                               </div>
 
@@ -1050,13 +1011,6 @@ const Courses: React.FC = () => {
                               </p>
 
                               <div className="space-y-2 mb-4">
-                                {course.startDate && (
-                                  <div className="flex items-center text-sm text-gray-600">
-                                    <Calendar className="w-4 h-4 mr-2 text-primary-600 flex-shrink-0" />
-                                    <span className="font-medium">Начало:</span>
-                                    <span className="ml-2">{course.startDate}</span>
-                                  </div>
-                                )}
                                 {course.status && (
                                   <div className="flex items-center text-sm">
                                     <Info className="w-4 h-4 mr-2 text-primary-600 flex-shrink-0" />
@@ -1105,7 +1059,7 @@ const Courses: React.FC = () => {
                                 onClick={() => navigate(`/contact?course=${encodeURIComponent(course.title)}`)}
                                 className={`w-full py-2 px-4 rounded-lg font-medium text-white bg-gradient-to-r ${category.color} hover:shadow-md transition-all duration-300`}
                               >
-                                Запиши се
+                                Оставете контакт за бъдещи записвания
                               </motion.button>
                             </motion.div>
                           ))}

@@ -1,6 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, BookOpen, BadgeCheck, GraduationCap } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, BookOpen, BadgeCheck, GraduationCap, Info } from 'lucide-react';
+import { registrationNotice } from '../config/announcements';
 
 const Hero: React.FC = () => {
   return (
@@ -46,6 +48,41 @@ const Hero: React.FC = () => {
               </motion.span>
             </h1>
           </motion.div>
+
+          {registrationNotice.enabled && (
+            <motion.div
+              role="status"
+              aria-live="polite"
+              className="mb-4 sm:mb-6 md:mb-8 max-w-3xl mx-auto w-full px-2"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.45 }}
+            >
+              <div className="px-4 sm:px-6 py-4 sm:py-5 rounded-2xl border border-amber-400/50 bg-amber-500/15 backdrop-blur-xl shadow-2xl text-center">
+                <div className="flex items-center justify-center gap-2 mb-2 sm:mb-3">
+                  <Info className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-300 flex-shrink-0" aria-hidden="true" />
+                  <p className="text-yellow-200 font-bold text-sm sm:text-base">
+                    {registrationNotice.title}
+                  </p>
+                </div>
+                <p className="text-white/95 text-sm sm:text-base leading-relaxed">
+                  {registrationNotice.message}
+                </p>
+                <p className="mt-3 text-white/95 text-sm sm:text-base leading-relaxed">
+                  {registrationNotice.secondaryMessage}
+                </p>
+                <div className="mt-4 sm:mt-5 flex justify-center">
+                  <Link
+                    to="/contact"
+                    data-cta="hero_express_interest"
+                    className="inline-flex items-center px-4 md:px-5 py-2 md:py-2.5 rounded-lg text-sm md:text-base font-semibold text-yellow-200 border border-yellow-400/60 hover:text-yellow-100 hover:border-yellow-300 bg-transparent hover:bg-yellow-500/30 transition shadow-md hover:shadow-yellow-400/40"
+                  >
+                    Заяви интерес
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          )}
 
           {/* Subheading - Glass Panels Layout */}
           <motion.div 
