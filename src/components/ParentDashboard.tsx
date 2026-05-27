@@ -84,7 +84,7 @@ const ParentDashboard: React.FC = () => {
       id: 1,
       course: 'Python за деца - Модул 2',
       child: 'Мария Петрова',
-      amount: 280,
+      amount: 143,
       dueDate: '15.11.2025',
       status: 'upcoming'
     }
@@ -95,7 +95,7 @@ const ParentDashboard: React.FC = () => {
       id: 1,
       course: 'Python за деца - Модул 1',
       child: 'Мария Петрова',
-      amount: 280,
+      amount: 143,
       date: '15.09.2025',
       invoice: '#AKV-2025-001'
     },
@@ -103,7 +103,7 @@ const ParentDashboard: React.FC = () => {
       id: 2,
       course: 'LEGO роботика - Модул 1',
       child: 'Георги Петров',
-      amount: 240,
+      amount: 123,
       date: '01.10.2025',
       invoice: '#AKV-2025-002'
     }
@@ -297,7 +297,7 @@ const ParentDashboard: React.FC = () => {
                             <p className="text-xs text-gray-500 mt-1">Падеж: {payment.dueDate}</p>
                           </div>
                           <div className="text-right">
-                            <p className="text-xl font-bold text-gray-900">{payment.amount} лв.</p>
+                            <p className="text-xl font-bold text-gray-900">{payment.amount} €</p>
                             <motion.button
                               whileHover={{ scale: 1.05 }}
                               whileTap={{ scale: 0.95 }}
@@ -326,7 +326,7 @@ const ParentDashboard: React.FC = () => {
                       </div>
                       <div className="text-right flex items-center space-x-3">
                         <div>
-                          <p className="font-bold text-gray-900">{payment.amount} лв.</p>
+                          <p className="font-bold text-gray-900">{payment.amount} €</p>
                           <p className="text-xs text-green-600">Платено</p>
                         </div>
                         <button className="text-primary-600 hover:text-primary-700">

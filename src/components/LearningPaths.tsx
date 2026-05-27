@@ -61,7 +61,7 @@ const LearningPaths: React.FC = () => {
       difficulty: 'Начинаещи до напреднали',
       duration: '12-18 месеца',
       students: 1234,
-      salary: '2,500 - 5,000 лв',
+      salary: '1 278 € - 2 556 €',
       steps: [
         {
           id: '1',
@@ -116,7 +116,7 @@ const LearningPaths: React.FC = () => {
       difficulty: 'Начинаещи до напреднали',
       duration: '10-15 месеца',
       students: 892,
-      salary: '2,000 - 4,500 лв',
+      salary: '1 023 € - 2 301 €',
       steps: [
         {
           id: '1',
@@ -171,7 +171,7 @@ const LearningPaths: React.FC = () => {
       difficulty: 'Средно до напреднали',
       duration: '15-20 месеца',
       students: 645,
-      salary: '3,000 - 6,000 лв',
+      salary: '1 534 € - 3 068 €',
       steps: [
         {
           id: '1',
@@ -226,7 +226,7 @@ const LearningPaths: React.FC = () => {
       difficulty: 'Средно до напреднали',
       duration: '12-16 месеца',
       students: 567,
-      salary: '2,500 - 5,500 лв',
+      salary: '1 278 € - 2 812 €',
       steps: [
         {
           id: '1',
@@ -281,7 +281,7 @@ const LearningPaths: React.FC = () => {
       difficulty: 'Начинаещи до напреднали',
       duration: '14-18 месеца',
       students: 423,
-      salary: '2,800 - 5,500 лв',
+      salary: '1 432 € - 2 812 €',
       steps: [
         {
           id: '1',
@@ -621,19 +621,19 @@ const LearningPaths: React.FC = () => {
                 name: 'Иван, 17 години',
                 path: 'Web Developer',
                 story: 'След 15 месеца обучение започнах работа като Junior Front-end Developer.',
-                salary: '2,800 лв'
+                salary: '1 432 €'
               },
               {
                 name: 'Мария, 16 години',
                 path: 'Game Developer',
                 story: 'Публикувах първата си игра в Steam и имам над 10,000 изтегляния!',
-                salary: '3,200 лв'
+                salary: '1 636 €'
               },
               {
                 name: 'Георги, 18 години',
                 path: 'Data Scientist',
                 story: 'Работя на проект за AI в медицината и спечелих национално състезание.',
-                salary: '4,500 лв'
+                salary: '2 301 €'
               }
             ].map((story, index) => (
               <motion.div

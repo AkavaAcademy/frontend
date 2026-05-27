@@ -13,75 +13,10 @@ import { FaTiktok } from 'react-icons/fa';
 import bgTranslations from '../i18n/bg.json';
 import enTranslations from '../i18n/en.json';
 
-// Import course data structure
-interface Course {
-  id: number;
-  title: string;
-  slug?: string;
-  status?: string;
-}
-
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
   const [language] = React.useState('bg'); // You can integrate with your i18n context
   const t = language === 'bg' ? bgTranslations : enTranslations;
-
-  // Get courses with "Записвания отворени" status
-  const getOpenCourses = (): Course[] => {
-    const openCourses: Course[] = [
-      {
-        id: 1,
-        title: 'Tech Explorers: LEGO Robotics & Coding (6–10 г.)',
-        slug: 'tech-explorers-lego-robotics-coding',
-        status: 'Записвания отворени'
-      },
-      {
-        id: 2,
-        title: 'Scratch Creators (10–12 г.)',
-        slug: 'scratch-creators',
-        status: 'Записвания отворени'
-      },
-      {
-        id: 3,
-        title: 'Python Start Lab (12–14 г.)',
-        slug: 'python-start-lab',
-        status: 'Записвания отворени'
-      },
-      {
-        id: 7,
-        title: 'AI for Teens (15–18 г.)',
-        slug: 'ai-for-teens',
-        status: 'Записвания отворени'
-      },
-      {
-        id: 11,
-        title: 'Софтуерно инженерство – Full Stack старт',
-        slug: 'full-stack-start',
-        status: 'Записвания отворени'
-      },
-      {
-        id: 10,
-        title: 'Project Management в ИТ',
-        slug: 'project-management-it',
-        status: 'Записвания отворени'
-      },
-      {
-        id: 9,
-        title: 'QA – Автоматизирано тестване с помощта на AI',
-        slug: 'qa-automated-testing',
-        status: 'Записвания отворени'
-      },
-      {
-        id: 13,
-        title: 'Digital Essentials – Дигитални компетентности за съвременния офис',
-        slug: 'digital-essentials',
-        status: 'Записвания отворени'
-      }
-    ];
-    return openCourses;
-  };
-
-  const openCourses = getOpenCourses();
 
   const socialLinks = [
     { icon: Facebook, href: 'https://www.facebook.com/AkavaAcademy/', label: 'Facebook' },
@@ -94,7 +29,7 @@ const Footer: React.FC = () => {
     <footer className="bg-gray-900 text-white">
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* Brand Section */}
           <div className="lg:col-span-2">
             <motion.div
@@ -109,9 +44,6 @@ const Footer: React.FC = () => {
                   Акава Академи
                 </span>
               </div>
-              <p className="text-gray-300 leading-relaxed mb-6">
-                {t.footer.description}
-              </p>
             </motion.div>
 
             {/* Contact Info */}
@@ -180,29 +112,6 @@ const Footer: React.FC = () => {
               })}
             </motion.div>
           </div>
-
-          {/* Courses */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            viewport={{ once: true }}
-          >
-            <h3 className="text-lg font-semibold mb-4">Отворени курсове</h3>
-            <ul className="space-y-2">
-              {openCourses.map((course) => (
-                <li key={course.id}>
-                  <Link 
-                    to={course.slug ? `/course/${course.slug}` : '/courses'} 
-                    className="text-gray-300 hover:text-primary-400 transition-colors duration-200"
-                    data-discover="true"
-                  >
-                    {course.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
 
           {/* Support & Resources */}
           <motion.div
