@@ -7,8 +7,7 @@ import {
   Check,
   CheckCircle,
   Loader,
-  BookOpen,
-  Calendar
+  BookOpen
 } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 
@@ -80,7 +79,6 @@ const allCourses = [
         ]
       }
     ],
-    startDate: '10 януари 2026',
     status: 'Предстоящ',
     format: 'Присъствен'
   },
@@ -141,7 +139,6 @@ const allCourses = [
         ]
       }
     ],
-    startDate: '10 януари 2026',
     status: 'Предстоящ',
     format: 'Присъствен'
   },
@@ -211,7 +208,6 @@ const allCourses = [
         ]
       }
     ],
-    startDate: '12 януари 2026',
     status: 'Предстоящ',
     format: 'Присъствен'
   },
@@ -289,8 +285,7 @@ const allCourses = [
         ]
       }
     ],
-    startDate: '15 март 2026',
-    status: 'Записвания отворени',
+    status: 'Предстоящ',
     format: 'Присъствен'
   },
   {
@@ -384,7 +379,6 @@ const allCourses = [
         ]
       }
     ],
-    startDate: '16 февруари 2026',
     status: 'Предстоящ',
     format: 'Присъствен'
   },
@@ -477,7 +471,6 @@ const allCourses = [
         ]
       }
     ],
-    startDate: '12 април 2026',
     status: 'Предстоящ',
     format: 'Присъствен'
   },
@@ -561,7 +554,6 @@ const allCourses = [
         ]
       }
     ],
-    startDate: '22 март 2026',
     status: 'Предстоящ',
     format: 'Присъствен'
   },
@@ -642,7 +634,6 @@ const allCourses = [
         ]
       }
     ],
-    startDate: '7 юни 2026',
     status: 'Предстоящ',
     format: 'Присъствен'
   },
@@ -774,7 +765,6 @@ const allCourses = [
         ]
       }
     ],
-    startDate: '24 февруари 2026',
     status: 'Предстоящ',
     format: 'Онлайн'
   },
@@ -880,7 +870,6 @@ const allCourses = [
         ]
       }
     ],
-    startDate: '21 април 2026',
     status: 'Предстоящ',
     format: 'Онлайн'
   },
@@ -992,7 +981,6 @@ const allCourses = [
         ]
       }
     ],
-    startDate: '21 януари 2026',
     status: 'Предстоящ',
     format: 'Онлайн'
   },
@@ -1096,7 +1084,6 @@ const allCourses = [
         ]
       }
     ],
-    startDate: '20 януари 2026',
     status: 'Предстоящ',
     format: 'Онлайн'
   },
@@ -1222,7 +1209,6 @@ const allCourses = [
         ]
       }
     ],
-    startDate: '15 септември 2026',
     status: 'Предстоящ',
     format: 'Онлайн'
   },
@@ -1330,7 +1316,6 @@ const allCourses = [
         ]
       }
     ],
-    startDate: '5 април 2026',
     status: 'Предстоящ',
     format: 'Онлайн'
   },
@@ -1352,7 +1337,6 @@ const allCourses = [
       'AI инструменти за автоматизация на дизайн и предпечат',
       'Оптимизация на работния процес'
     ],
-    startDate: '10 юли 2026',
     status: 'Предстоящ',
     format: 'Онлайн'
   },
@@ -1444,7 +1428,6 @@ const allCourses = [
         ]
       }
     ],
-    startDate: '25 февруари 2026',
     status: 'Предстоящ',
     format: 'Онлайн'
   },
@@ -1507,7 +1490,6 @@ const allCourses = [
         ]
       }
     ],
-    startDate: '27 април 2026',
     status: 'Предстоящ',
     format: 'Онлайн'
   }
@@ -1694,11 +1676,10 @@ const CourseRegistration: React.FC = () => {
         }
       };
 
-      if (course.startDate || course.formatted_price) {
+      if (course.formatted_price) {
         courseSchema.hasCourseInstance = {
           '@type': 'CourseInstance',
           courseMode: course.format || 'офлайн',
-          startDate: course.startDate || undefined,
           name: course.title,
         };
       }
@@ -1928,32 +1909,25 @@ const CourseRegistration: React.FC = () => {
                   </p>
                 )}
                 
-                {/* Start Date and Status */}
-                {(course.startDate || course.status) && (
-                  <div className="space-y-4 pt-4 border-t border-gray-200">
-                    {course.status && (
-                      <div className="flex items-start">
-                        <CheckCircle className={`w-5 h-5 mr-2 mt-0.5 flex-shrink-0 ${
+                {course.status && (
+                  <div className="pt-4 border-t border-gray-200">
+                    <div className="flex items-start">
+                      <CheckCircle className={`w-5 h-5 mr-2 mt-0.5 flex-shrink-0 ${
+                        course.status === 'Записвания отворени' 
+                          ? 'text-green-600' 
+                          : 'text-blue-600'
+                      }`} />
+                      <div>
+                        <p className="text-sm font-medium text-gray-500 mb-1">Статус</p>
+                        <p className={`text-base font-semibold ${
                           course.status === 'Записвания отворени' 
                             ? 'text-green-600' 
-                            : course.status === 'Предстоящ' || course.status?.startsWith('Следваща група') || course.status?.startsWith('Нова сесия')
-                              ? 'text-blue-600'
-                              : 'text-gray-600'
-                        }`} />
-                        <div>
-                          <p className="text-sm font-medium text-gray-500 mb-1">Статус</p>
-                          <p className={`text-base font-semibold ${
-                            course.status === 'Записвания отворени' 
-                              ? 'text-green-600' 
-                              : course.status === 'Предстоящ' || course.status?.startsWith('Следваща група') || course.status?.startsWith('Нова сесия')
-                                ? 'text-blue-600'
-                                : 'text-gray-600'
-                          }`}>
-                            {course.status}
-                          </p>
-                        </div>
+                            : 'text-blue-600'
+                        }`}>
+                          {course.status}
+                        </p>
                       </div>
-                    )}
+                    </div>
                   </div>
                 )}
               </div>

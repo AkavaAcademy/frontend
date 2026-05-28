@@ -11,7 +11,6 @@ import {
   ChevronUp,
   Users,
   Briefcase,
-  Calendar,
   Info,
   Monitor
 } from 'lucide-react';
@@ -51,7 +50,6 @@ interface Course {
   features: string[];
   formatted_price?: string;
   slug?: string;
-  startDate?: string; // Начало
   status?: string; // Статус
   format?: string; // Формат
 }
@@ -124,7 +122,6 @@ const Courses: React.FC = () => {
                 'Творчески проекти'
               ],
               formatted_price: '164 €',
-              startDate: '10 януари 2026',
               status: 'Предстоящ',
               format: 'Присъствен'
             },
@@ -144,7 +141,6 @@ const Courses: React.FC = () => {
                 'Сертификат за завършване'
               ],
               formatted_price: '185 €',
-              startDate: '10 януари 2026',
               status: 'Предстоящ',
               format: 'Присъствен'
             },
@@ -164,7 +160,6 @@ const Courses: React.FC = () => {
                 'Практически проекти'
               ],
               formatted_price: '195 €',
-              startDate: '12 януари 2026',
               status: 'Предстоящ',
               format: 'Присъствен'
             },
@@ -184,7 +179,6 @@ const Courses: React.FC = () => {
                 'Практически AI проекти'
               ],
               formatted_price: '246 €',
-              startDate: '16 февруари 2026',
               status: 'Предстоящ',
               format: 'Присъствен'
             },
@@ -204,8 +198,7 @@ const Courses: React.FC = () => {
                 'Тестване на дизайн'
               ],
               formatted_price: '185 €',
-              startDate: '15 март 2026',
-              status: 'Записвания отворени',
+              status: 'Предстоящ',
               format: 'Присъствен'
             },
             {
@@ -226,7 +219,6 @@ const Courses: React.FC = () => {
                 'Лидерство'
               ],
               formatted_price: '144 €',
-              startDate: '12 април 2026',
               status: 'Предстоящ',
               format: 'Присъствен'
             },
@@ -247,7 +239,6 @@ const Courses: React.FC = () => {
                 'Практически мини проекти (постер, лого, визия за социални мрежи)'
               ],
               formatted_price: '250 €',
-              startDate: '22 март 2026',
               status: 'Предстоящ',
               format: 'Присъствен'
             },
@@ -268,7 +259,6 @@ const Courses: React.FC = () => {
                 'Финален проект с индивидуална обратна връзка'
               ],
               formatted_price: '165 €',
-              startDate: '7 юни 2026',
               status: 'Предстоящ',
               format: 'Присъствен'
             }
@@ -298,7 +288,6 @@ const Courses: React.FC = () => {
                 'Подготовка за Junior Full-Stack Developer'
               ],
               formatted_price: '667 €',
-              startDate: '20 януари 2026',
               status: 'Предстоящ',
               format: 'Онлайн'
             },
@@ -320,7 +309,6 @@ const Courses: React.FC = () => {
                 'Подготовка за IT Project Manager'
               ],
               formatted_price: '333 €',
-              startDate: '21 януари 2026',
               status: 'Предстоящ',
               format: 'Онлайн'
             },
@@ -344,7 +332,6 @@ const Courses: React.FC = () => {
                 'Финален automation проект'
               ],
               formatted_price: '359 €',
-              startDate: '24 февруари 2026',
               status: 'Предстоящ',
               format: 'Онлайн'
             },
@@ -365,7 +352,6 @@ const Courses: React.FC = () => {
                 'Практически офис умения'
               ],
               formatted_price: '215 €',
-              startDate: '25 февруари 2026',
               status: 'Предстоящ',
               format: 'Онлайн'
             },
@@ -387,7 +373,6 @@ const Courses: React.FC = () => {
                 'Практически мини проект'
               ],
               formatted_price: '282 €',
-              startDate: '21 април 2026',
               status: 'Предстоящ',
               format: 'Онлайн'
             },
@@ -409,7 +394,6 @@ const Courses: React.FC = () => {
                 'Креативни програмни проекти'
               ],
               formatted_price: '282 €',
-              startDate: '27 април 2026',
               status: 'Предстоящ',
               format: 'Онлайн'
             },
@@ -440,7 +424,6 @@ const Courses: React.FC = () => {
                 'Добри практики и етика при използване на AI в дизайна'
               ],
               formatted_price: '385 €',
-              startDate: '15 септември 2026',
               status: 'Предстоящ',
               format: 'Онлайн'
             },
@@ -465,7 +448,6 @@ const Courses: React.FC = () => {
                 'Добри практики и етика при използване на AI'
               ],
               formatted_price: '501 €',
-              startDate: '5 април 2026',
               status: 'Предстоящ',
               format: 'Онлайн'
             },
@@ -488,7 +470,6 @@ const Courses: React.FC = () => {
                 'Оптимизация на работния процес'
               ],
               formatted_price: '266 €',
-              startDate: '10 юли 2026',
               status: 'Предстоящ',
               format: 'Онлайн'
             }
