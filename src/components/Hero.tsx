@@ -62,22 +62,25 @@ const Hero: React.FC = () => {
                 <div className="flex items-center justify-center gap-2 mb-2 sm:mb-3">
                   <Info className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-300 flex-shrink-0" aria-hidden="true" />
                   <p className="text-yellow-200 font-bold text-sm sm:text-base">
-                    {registrationNotice.title}
+                    {registrationNotice.label}
                   </p>
                 </div>
+                <h2 className="text-white font-bold text-lg sm:text-xl md:text-2xl leading-snug mb-2 sm:mb-3">
+                  {registrationNotice.title}
+                </h2>
                 <p className="text-white/95 text-sm sm:text-base leading-relaxed">
                   {registrationNotice.message}
                 </p>
-                <p className="mt-3 text-white/95 text-sm sm:text-base leading-relaxed">
-                  {registrationNotice.secondaryMessage}
+                <p className="mt-3 text-yellow-100/90 text-xs sm:text-sm leading-relaxed">
+                  {registrationNotice.highlights.join(' · ')}
                 </p>
                 <div className="mt-4 sm:mt-5 flex justify-center">
                   <Link
-                    to="/contact"
-                    data-cta="hero_express_interest"
+                    to={registrationNotice.ctaTo}
+                    data-cta="hero_view_new_course"
                     className="inline-flex items-center px-4 md:px-5 py-2 md:py-2.5 rounded-lg text-sm md:text-base font-semibold text-yellow-200 border border-yellow-400/60 hover:text-yellow-100 hover:border-yellow-300 bg-transparent hover:bg-yellow-500/30 transition shadow-md hover:shadow-yellow-400/40"
                   >
-                    Заяви интерес
+                    {registrationNotice.ctaLabel}
                   </Link>
                 </div>
               </div>
