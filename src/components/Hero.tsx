@@ -1,10 +1,11 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, BadgeCheck, GraduationCap, Info } from 'lucide-react';
+import { ArrowRight, BookOpen, BadgeCheck, GraduationCap } from 'lucide-react';
 import { registrationNotice } from '../config/announcements';
 
 const Hero: React.FC = () => {
+  const reduceMotion = useReducedMotion();
   return (
     <section
       id="home"
@@ -58,30 +59,53 @@ const Hero: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.45 }}
             >
-              <div className="px-4 sm:px-6 py-4 sm:py-5 rounded-2xl border border-amber-400/50 bg-amber-500/15 backdrop-blur-xl shadow-2xl text-center">
-                <div className="flex items-center justify-center gap-2 mb-2 sm:mb-3">
-                  <Info className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-300 flex-shrink-0" aria-hidden="true" />
-                  <p className="text-yellow-200 font-bold text-sm sm:text-base">
-                    {registrationNotice.label}
-                  </p>
-                </div>
-                <h2 className="text-white font-bold text-lg sm:text-xl md:text-2xl leading-snug mb-2 sm:mb-3">
+              <div className="relative rounded-2xl border border-white/20 bg-white/10 px-5 sm:px-8 py-5 sm:py-6 text-center shadow-xl backdrop-blur-xl">
+                <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent" />
+                <motion.p
+                  className="mb-3 text-lg sm:text-2xl font-black uppercase text-amber-300"
+                  style={{ fontFamily: '"Arial Black", Impact, sans-serif', letterSpacing: '0.28em' }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45, delay: 0.35 }}
+                >
+                  {registrationNotice.label}
+                </motion.p>
+                <h2
+                  className="mx-auto max-w-2xl whitespace-pre-line text-2xl sm:text-3xl md:text-4xl font-bold italic leading-snug text-amber-50 transition-colors duration-200 hover:text-yellow-300"
+                  style={{ fontFamily: 'Georgia, "Palatino Linotype", "Times New Roman", serif' }}
+                >
                   {registrationNotice.title}
                 </h2>
-                <p className="text-white/95 text-sm sm:text-base leading-relaxed">
+                <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-white/75">
                   {registrationNotice.message}
                 </p>
-                <p className="mt-3 text-yellow-100/90 text-xs sm:text-sm leading-relaxed">
-                  {registrationNotice.highlights.join(' · ')}
+                <p className="mt-3 text-xs sm:text-sm tracking-wide text-white/55">
+                  {registrationNotice.highlights.join('  ·  ')}
                 </p>
-                <div className="mt-4 sm:mt-5 flex justify-center">
-                  <Link
-                    to={registrationNotice.ctaTo}
-                    data-cta="hero_view_new_course"
-                    className="inline-flex items-center px-4 md:px-5 py-2 md:py-2.5 rounded-lg text-sm md:text-base font-semibold text-yellow-200 border border-yellow-400/60 hover:text-yellow-100 hover:border-yellow-300 bg-transparent hover:bg-yellow-500/30 transition shadow-md hover:shadow-yellow-400/40"
-                  >
-                    {registrationNotice.ctaLabel}
-                  </Link>
+                <div className="mt-5 flex justify-center">
+                  <div className="relative">
+                    {!reduceMotion && (
+                      <motion.span
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-full bg-white/50"
+                        animate={{ scale: [1, 1.16, 1], opacity: [0.55, 0, 0.55] }}
+                        transition={{ duration: 1.8, repeat: Infinity, ease: 'easeOut' }}
+                      />
+                    )}
+                    <motion.div
+                      animate={reduceMotion ? undefined : { y: [0, -4, 0] }}
+                      transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+                    >
+                      <Link
+                        to={registrationNotice.ctaTo}
+                        data-cta="hero_view_new_course"
+                        className="group relative inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-neutral-900 shadow-lg transition-colors hover:bg-amber-50"
+                      >
+                        {registrationNotice.ctaLabel}
+                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                      </Link>
+                    </motion.div>
+                  </div>
                 </div>
               </div>
             </motion.div>
