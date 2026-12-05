@@ -1492,6 +1492,65 @@ const allCourses = [
     ],
     status: 'Предстоящ',
     format: 'Онлайн'
+  },
+  {
+    id: 21,
+    title: 'Създаване на бизнес сайт с помощта на AI',
+    slug: 'create-business-website-with-ai',
+    categoryPath: '/courses/short/adults',
+    description: 'Практическо обучение, в което създаваш собствен бизнес сайт с помощта на AI инструменти – от идеята и структурата до функционалния сайт с админ панел.',
+    seoTitle: 'Създаване на бизнес сайт с AI | АКАВА АКАДЕМИ',
+    seoDescription: 'Практически курс за създаване на собствен бизнес сайт с помощта на AI инструменти. Подходящ за начинаещи, предприемачи и малък бизнес.',
+    seoH1: 'Създаване на бизнес сайт с помощта на AI',
+    fullDescription: 'Практическо обучение за хора, които искат да създадат собствен бизнес сайт с помощта на AI инструменти.',
+    additionalContent: 'По време на курса участниците ще преминат през целия процес – от формулирането на бизнес идеята и планирането на структурата до изграждането на функционален уебсайт с административен панел. Обучението е насочено към начинаещи и не изисква професионален опит в програмирането.',
+    formSubtitle: 'Попълнете формата по-долу и ние ще се свържем с вас за допълнителна информация.',
+    features: [
+      'Създаване на собствен бизнес сайт',
+      'Работа с AI инструменти',
+      'Изграждане на административен панел',
+      'Практически проект',
+      'Подходящо за начинаещи'
+    ],
+    learningSections: [
+      {
+        title: 'Планиране на бизнес сайта',
+        items: [
+          'Формулиране на бизнес идея и целева аудитория.',
+          'Определяне на целите и основните функционалности на сайта.',
+          'Планиране на структурата и съдържанието.'
+        ]
+      },
+      {
+        title: 'Работа с AI инструменти',
+        items: [
+          'Използване на Lovable за изграждане на уебсайт.',
+          'Създаване и усъвършенстване на промптове.',
+          'Персонализиране на дизайна и съдържанието.',
+          'Работа с Cursor за разбиране и редактиране на проекта.'
+        ]
+      },
+      {
+        title: 'Функционалности и данни',
+        items: [
+          'Създаване на секции за услуги и контактна форма.',
+          'Работа със Supabase и база данни.',
+          'Въвеждане на автентикация и административен панел.',
+          'Управление на съдържанието и запитванията.'
+        ]
+      },
+      {
+        title: 'Тестване и подобрения',
+        items: [
+          'Проверка на функционалностите.',
+          'Откриване и коригиране на проблеми.',
+          'Проверка на мобилната версия.',
+          'Подготовка на сайта за публикуване.'
+        ]
+      }
+    ],
+    status: 'Предстоящ',
+    format: 'Онлайн'
   }
 ];
 
@@ -1512,7 +1571,8 @@ const CourseRegistration: React.FC = () => {
       }
       return url;
     }
-    return '/courses';
+    const current = allCourses.find(c => c.slug === slug);
+    return (current as { categoryPath?: string } | undefined)?.categoryPath || '/courses';
   };
   
   const [course, setCourse] = useState(allCourses.find(c => c.slug === slug) || null);
@@ -1932,26 +1992,30 @@ const CourseRegistration: React.FC = () => {
                 )}
               </div>
 
-              <div className="mb-6 pb-6 border-b border-gray-200">
-                <div className="flex items-start">
-                  <Clock className="w-5 h-5 text-primary-600 mr-2 mt-0.5 flex-shrink-0" />
-                  <div>
-                    <p className="text-sm font-medium text-gray-500 mb-1">Продължителност</p>
-                    <p className="text-base font-semibold text-gray-900">{course.duration}</p>
+              {course.duration && (
+                <div className="mb-6 pb-6 border-b border-gray-200">
+                  <div className="flex items-start">
+                    <Clock className="w-5 h-5 text-primary-600 mr-2 mt-0.5 flex-shrink-0" />
+                    <div>
+                      <p className="text-sm font-medium text-gray-500 mb-1">Продължителност</p>
+                      <p className="text-base font-semibold text-gray-900">{course.duration}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
 
-              <div className="mb-6">
-                <div className="mb-2">
-                  <span className="text-3xl font-bold text-gray-900">
-                    {course.formatted_price}
-                  </span>
+              {course.formatted_price && (
+                <div className="mb-6">
+                  <div className="mb-2">
+                    <span className="text-3xl font-bold text-gray-900">
+                      {course.formatted_price}
+                    </span>
+                  </div>
+                  <p className="text-sm text-gray-500">
+                    За целия курс
+                  </p>
                 </div>
-                <p className="text-sm text-gray-500">
-                  За целия курс
-                </p>
-              </div>
+              )}
 
               <div>
                 <h2 className="text-xl font-semibold text-gray-900 mb-4">
@@ -2017,7 +2081,7 @@ const CourseRegistration: React.FC = () => {
                 Оставете контакт за бъдещи записвания
               </h2>
               <p className="text-gray-600 mb-8">
-                Попълнете формата по-долу и ще се свържем с вас за потвърждение.
+                {(course as { formSubtitle?: string }).formSubtitle || 'Попълнете формата по-долу и ще се свържем с вас за потвърждение.'}
               </p>
 
               {error && (

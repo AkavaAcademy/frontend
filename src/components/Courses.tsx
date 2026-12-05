@@ -44,7 +44,7 @@ interface Course {
   id: number;
   title: string;
   description: string;
-  duration: string;
+  duration?: string;
   price?: number;
   difficulty?: string;
   features: string[];
@@ -470,6 +470,22 @@ const Courses: React.FC = () => {
                 'Оптимизация на работния процес'
               ],
               formatted_price: '266 €',
+              status: 'Предстоящ',
+              format: 'Онлайн'
+            },
+            {
+              id: 21,
+              title: 'Създаване на бизнес сайт с помощта на AI',
+              slug: 'create-business-website-with-ai',
+              description: 'Практическо обучение, в което създаваш собствен бизнес сайт с помощта на AI инструменти – от идеята и структурата до функционалния сайт с админ панел.',
+              difficulty: 'beginner',
+              features: [
+                'Създаване на собствен бизнес сайт',
+                'Работа с AI инструменти',
+                'Изграждане на административен панел',
+                'Практически проект',
+                'Подходящо за начинаещи'
+              ],
               status: 'Предстоящ',
               format: 'Онлайн'
             }
@@ -915,10 +931,12 @@ const Courses: React.FC = () => {
                                           <span className="ml-2">{course.format}</span>
                                         </div>
                                       )}
-                                      <div className="flex items-center text-sm text-gray-500">
-                                        <Clock className="w-4 h-4 mr-1" />
-                                        {course.duration}
-                                      </div>
+                                      {course.duration && (
+                                        <div className="flex items-center text-sm text-gray-500">
+                                          <Clock className="w-4 h-4 mr-1" />
+                                          {course.duration}
+                                        </div>
+                                      )}
                                     </div>
 
                                     <ul className="space-y-2 mb-4">
@@ -1014,10 +1032,12 @@ const Courses: React.FC = () => {
                                     <span className="ml-2">{course.format}</span>
                                   </div>
                                 )}
-                                <div className="flex items-center text-sm text-gray-500">
-                                  <Clock className="w-4 h-4 mr-1" />
-                                  {course.duration}
-                                </div>
+                                {course.duration && (
+                                  <div className="flex items-center text-sm text-gray-500">
+                                    <Clock className="w-4 h-4 mr-1" />
+                                    {course.duration}
+                                  </div>
+                                )}
                               </div>
 
                               <ul className="space-y-2 mb-4">
