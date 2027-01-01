@@ -7,6 +7,7 @@ import {
   GraduationCap,
   Check,
   Clock,
+  Calendar,
   ChevronDown,
   ChevronUp,
   Users,
@@ -52,6 +53,8 @@ interface Course {
   slug?: string;
   status?: string; // Статус
   format?: string; // Формат
+  startDate?: string; // Начална дата
+  cardCta?: string;
 }
 
 // Function to generate URL-friendly slug from course title
@@ -271,6 +274,27 @@ const Courses: React.FC = () => {
           icon: Briefcase,
           courses: [
             {
+              id: 21,
+              title: 'Създаване на бизнес сайт с помощта на AI',
+              slug: 'create-business-website-with-ai',
+              description: 'За начинаещи. Създаваш и публикуваш сайт за своя бизнес с AI, без предишен опит в програмирането.',
+              duration: '6 седмици · 2 занятия седмично · 90 минути',
+              difficulty: 'beginner',
+              features: [
+                'Публикуван бизнес сайт',
+                'Работа с AI инструменти',
+                'Админ панел за съдържание и запитвания',
+                'Практически проект',
+                'Подходящо за начинаещи'
+              ],
+              price: 480,
+              formatted_price: '480 €',
+              status: 'Записвания отворени',
+              format: 'Онлайн',
+              startDate: '8 февруари 2027',
+              cardCta: 'Запиши се'
+            },
+            {
               id: 11,
               title: 'Софтуерно инженерство – Full Stack старт',
               slug: 'full-stack-start',
@@ -470,22 +494,6 @@ const Courses: React.FC = () => {
                 'Оптимизация на работния процес'
               ],
               formatted_price: '266 €',
-              status: 'Предстоящ',
-              format: 'Онлайн'
-            },
-            {
-              id: 21,
-              title: 'Създаване на бизнес сайт с помощта на AI',
-              slug: 'create-business-website-with-ai',
-              description: 'Практическо обучение, в което създаваш собствен бизнес сайт с помощта на AI инструменти – от идеята и структурата до функционалния сайт с админ панел.',
-              difficulty: 'beginner',
-              features: [
-                'Създаване на собствен бизнес сайт',
-                'Работа с AI инструменти',
-                'Изграждане на административен панел',
-                'Практически проект',
-                'Подходящо за начинаещи'
-              ],
               status: 'Предстоящ',
               format: 'Онлайн'
             }
@@ -931,6 +939,13 @@ const Courses: React.FC = () => {
                                           <span className="ml-2">{course.format}</span>
                                         </div>
                                       )}
+                                      {course.startDate && (
+                                        <div className="flex items-center text-sm text-gray-600">
+                                          <Calendar className="w-4 h-4 mr-2 text-primary-600 flex-shrink-0" />
+                                          <span className="font-medium">Начало:</span>
+                                          <span className="ml-2">{course.startDate}</span>
+                                        </div>
+                                      )}
                                       {course.duration && (
                                         <div className="flex items-center text-sm text-gray-500">
                                           <Clock className="w-4 h-4 mr-1" />
@@ -966,7 +981,7 @@ const Courses: React.FC = () => {
                                       }}
                                       className={`w-full py-2 px-4 rounded-lg font-medium text-white bg-gradient-to-r ${category.color} hover:shadow-md transition-all duration-300`}
                                     >
-                                      Оставете контакт за бъдещи записвания
+                                      {course.cardCta || 'Оставете контакт за бъдещи записвания'}
                                     </motion.button>
                                   </motion.div>
                                 ))}
@@ -1030,6 +1045,13 @@ const Courses: React.FC = () => {
                                     <Monitor className="w-4 h-4 mr-2 text-primary-600 flex-shrink-0" />
                                     <span className="font-medium">Формат:</span>
                                     <span className="ml-2">{course.format}</span>
+                                  </div>
+                                )}
+                                {course.startDate && (
+                                  <div className="flex items-center text-sm text-gray-600">
+                                    <Calendar className="w-4 h-4 mr-2 text-primary-600 flex-shrink-0" />
+                                    <span className="font-medium">Начало:</span>
+                                    <span className="ml-2">{course.startDate}</span>
                                   </div>
                                 )}
                                 {course.duration && (

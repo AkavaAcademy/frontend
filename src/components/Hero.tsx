@@ -79,8 +79,13 @@ const Hero: React.FC = () => {
                 <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-white/75">
                   {registrationNotice.message}
                 </p>
-                <p className="mt-3 text-xs sm:text-sm tracking-wide text-white/55">
-                  {registrationNotice.highlights.join('  ·  ')}
+                <p className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs sm:text-sm tracking-wide text-white/55">
+                  {registrationNotice.highlights.map((highlight, index) => (
+                    <span key={highlight} className="inline-flex items-center gap-x-2">
+                      {index > 0 && <span aria-hidden="true">·</span>}
+                      {highlight}
+                    </span>
+                  ))}
                 </p>
                 <div className="mt-5 flex justify-center">
                   <div className="relative">
