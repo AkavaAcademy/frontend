@@ -4,6 +4,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { 
   ArrowLeft,
   Clock,
+  Calendar,
   Check,
   CheckCircle,
   Loader,
@@ -1498,17 +1499,24 @@ const allCourses = [
     title: 'Създаване на бизнес сайт с помощта на AI',
     slug: 'create-business-website-with-ai',
     categoryPath: '/courses/short/adults',
-    description: 'Практическо обучение, в което създаваш собствен бизнес сайт с помощта на AI инструменти – от идеята и структурата до функционалния сайт с админ панел.',
+    description: 'За начинаещи. Създаваш и публикуваш сайт за своя бизнес с AI, без предишен опит в програмирането.',
     seoTitle: 'Създаване на бизнес сайт с AI | АКАВА АКАДЕМИ',
-    seoDescription: 'Практически курс за създаване на собствен бизнес сайт с помощта на AI инструменти. Подходящ за начинаещи, предприемачи и малък бизнес.',
+    seoDescription: 'Практически курс за създаване на собствен бизнес сайт с помощта на AI. Старт на 8 февруари 2027. Подходящ за начинаещи, предприемачи и малък бизнес.',
     seoH1: 'Създаване на бизнес сайт с помощта на AI',
-    fullDescription: 'Практическо обучение за хора, които искат да създадат собствен бизнес сайт с помощта на AI инструменти.',
-    additionalContent: 'По време на курса участниците ще преминат през целия процес – от формулирането на бизнес идеята и планирането на структурата до изграждането на функционален уебсайт с административен панел. Обучението е насочено към начинаещи и не изисква професионален опит в програмирането.',
-    formSubtitle: 'Попълнете формата по-долу и ние ще се свържем с вас за допълнителна информация.',
+    fullDescription: 'Практическо обучение за хора, които искат да създадат и публикуват собствен бизнес сайт с помощта на AI инструменти.',
+    additionalContent: 'По време на курса ще преминеш през целия процес – от бизнес идеята и структурата до публикуван сайт с контактна форма и административен панел. Не е нужен предишен опит в програмирането.',
+    audience: 'Курсът е за предприемачи, малък бизнес и хора без опит в програмирането, които искат собствен сайт за услугите си.',
+    outcomes: [
+      'Публикуван бизнес сайт',
+      'Контактна форма за запитвания',
+      'Административен панел за съдържание и запитвания'
+    ],
+    formSubtitle: 'Попълни формата и ще се свържем с теб, за да потвърдим мястото в групата от 8 февруари.',
+    duration: '6 седмици · 2 занятия седмично · 90 минути',
     features: [
-      'Създаване на собствен бизнес сайт',
+      'Публикуван бизнес сайт',
       'Работа с AI инструменти',
-      'Изграждане на административен панел',
+      'Административен панел',
       'Практически проект',
       'Подходящо за начинаещи'
     ],
@@ -1549,8 +1557,13 @@ const allCourses = [
         ]
       }
     ],
-    status: 'Предстоящ',
-    format: 'Онлайн'
+    price: 480,
+    formatted_price: '480 €',
+    status: 'Записвания отворени',
+    format: 'Онлайн',
+    startDate: '8 февруари 2027',
+    formTitle: 'Запиши се за групата от 8 февруари',
+    submitCta: 'Изпрати заявка за записване'
   }
 ];
 
@@ -1992,6 +2005,18 @@ const CourseRegistration: React.FC = () => {
                 )}
               </div>
 
+              {(course as { startDate?: string }).startDate && (
+                <div className="mb-6 pb-6 border-b border-gray-200">
+                  <div className="flex items-start">
+                    <Calendar className="w-5 h-5 text-primary-600 mr-2 mt-0.5 flex-shrink-0" />
+                    <div>
+                      <p className="text-sm font-medium text-gray-500 mb-1">Начална дата</p>
+                      <p className="text-base font-semibold text-gray-900">{(course as { startDate?: string }).startDate}</p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {course.duration && (
                 <div className="mb-6 pb-6 border-b border-gray-200">
                   <div className="flex items-start">
@@ -2072,13 +2097,34 @@ const CourseRegistration: React.FC = () => {
                       {(course as any).additionalContent}
                     </p>
                   )}
+                  {(course as { audience?: string }).audience && (
+                    <div className="mt-6">
+                      <h2 className="text-xl font-semibold text-gray-900 mb-2">За кого е курсът</h2>
+                      <p className="text-gray-700 leading-relaxed text-base">
+                        {(course as { audience?: string }).audience}
+                      </p>
+                    </div>
+                  )}
+                  {(course as { outcomes?: string[] }).outcomes && (
+                    <div className="mt-6">
+                      <h2 className="text-xl font-semibold text-gray-900 mb-2">Какво ще имаш накрая</h2>
+                      <ul className="space-y-2">
+                        {(course as { outcomes?: string[] }).outcomes?.map((outcome) => (
+                          <li key={outcome} className="flex items-start">
+                            <Check className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                            <span className="text-gray-700">{outcome}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
 
             <div className="bg-white rounded-2xl shadow-xl p-8">
               <h2 className="text-3xl font-bold text-gray-900 mb-2">
-                Оставете контакт за бъдещи записвания
+                {(course as { formTitle?: string }).formTitle || 'Оставете контакт за бъдещи записвания'}
               </h2>
               <p className="text-gray-600 mb-8">
                 {(course as { formSubtitle?: string }).formSubtitle || 'Попълнете формата по-долу и ще се свържем с вас за потвърждение.'}
@@ -2191,7 +2237,7 @@ const CourseRegistration: React.FC = () => {
                       Изпращане...
                     </>
                   ) : (
-                    'Изпрати заявка за бъдещи записвания'
+                    (course as { submitCta?: string }).submitCta || 'Изпрати заявка за бъдещи записвания'
                   )}
                 </motion.button>
               </form>
